@@ -3,29 +3,22 @@ import { ArrowUpRight } from 'lucide-react'
 import { X_HANDLE, X_PROFILE_URL } from '@/lib/services'
 import { MityaFrame } from './mitya-frame'
 
-// GANTI GAMBAR MITYA DI SINI — isi path gambar, contoh: '/images/mitya-hero.png'
-const MITYA_HERO_IMAGE = '/images/mitya-chibi.jpg'
-// GANTI BACKGROUND HERO DI SINI
-const HERO_BACKGROUND_IMAGE = '/images/snow-village.png'
+// GANTI GAMBAR KARAKTER HERO DI SINI — taruh file di /public/images lalu isi path, contoh: '/images/mitya-hero.png'
+const HERO_IMAGE_URL = ''
+// GANTI BACKGROUND HERO DI SINI — contoh: '/images/hero-bg.png'. Kosong = warna solid gelap.
+const HERO_BG_URL = ''
 
 export const CREDENTIALS = ['Asia Server', 'AR 60', '1.801 Achievements', '100% Manual']
 
 export function Hero() {
   return (
-    <header className="relative isolate overflow-hidden border-b border-border">
-      <Image
-        src={HERO_BACKGROUND_IMAGE}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-center opacity-60"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/85 to-background/30"
-      />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-background to-transparent" />
+    <header className="relative isolate overflow-hidden border-b border-border bg-hero">
+      {HERO_BG_URL && (
+        <>
+          <Image src={HERO_BG_URL} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-slate-950/60" />
+        </>
+      )}
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 md:px-6 md:pt-16 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-16 lg:pb-20">
         <div className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-2 duration-700">
           <div className="flex flex-col gap-4">
@@ -77,10 +70,10 @@ export function Hero() {
         </div>
 
         <MityaFrame
-          src={MITYA_HERO_IMAGE || undefined}
+          src={HERO_IMAGE_URL || undefined}
+          placeholderLabel="SLOT GAMBAR HERO"
           caption="Pilot · Mitya"
           alt="Mitya versi chibi tersenyum sambil memberi tanda peace"
-          variant="sticker"
           priority
           sizes="340px"
           className="hidden aspect-[4/5] lg:flex animate-in fade-in duration-1000"

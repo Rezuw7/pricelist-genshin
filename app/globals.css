@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
-  --font-serif: var(--font-cinzel), 'Cinzel', Georgia, serif;
+  --font-sans: var(--font-balsamiq), 'Balsamiq Sans', system-ui, sans-serif;
+  --font-serif: var(--font-balsamiq), 'Balsamiq Sans', system-ui, sans-serif;
+  --color-hero: var(--hero);
   --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -36,6 +37,7 @@
 :root {
   color-scheme: dark;
   --background: #0c1322;
+  --hero: #0b1120;
   --foreground: #e4eaf3;
   --card: #131c31;
   --card-foreground: #e4eaf3;

@@ -19,7 +19,7 @@ type MityaFrameProps = {
 export function MityaFrame({
   src,
   alt = 'Ilustrasi karakter Mitya',
-  placeholderLabel = 'SLOT GAMBAR',
+  placeholderLabel = 'SLOT CHIBI',
   caption,
   className,
   sizes = '400px',
@@ -28,16 +28,16 @@ export function MityaFrame({
   return (
     <figure className={cn('relative flex flex-col gap-2', className)}>
       {src ? (
-        <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md border border-border">
+        <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-2xl bg-card">
           <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-contain" />
         </div>
       ) : (
         <div
           role="img"
           aria-label={`Slot gambar kosong: ${placeholderLabel}`}
-          className="flex min-h-0 w-full flex-1 items-center justify-center rounded-md border border-dashed border-muted-foreground/40 bg-card/30 p-2 text-center"
+          className="flex min-h-0 w-full flex-1 items-center justify-center rounded-2xl border-2 border-dashed border-sky-300 bg-card p-2 text-center"
         >
-          <span className="font-mono text-[10px] leading-tight tracking-widest text-muted-foreground uppercase">
+          <span className="font-mono text-[10px] font-medium leading-tight tracking-widest text-sky-600 uppercase">
             {placeholderLabel}
           </span>
         </div>

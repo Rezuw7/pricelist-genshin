@@ -19,15 +19,15 @@ const TERMS = [
 
 export function Terms() {
   return (
-    <div className="flex flex-col gap-5" id="syarat-ketentuan">
-      <div className="flex flex-col gap-1">
-        <h2 className="font-serif text-2xl font-semibold tracking-wide">{'Syarat & Ketentuan'}</h2>
+    <div className="flex flex-col gap-4" id="syarat-ketentuan">
+      <div className="surface flex flex-col gap-0.5 px-5 py-4">
+        <h2 className="font-serif text-2xl font-bold">{'Syarat & Ketentuan'}</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">Mohon dibaca sebelum melakukan order.</p>
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {TERMS.map((t) => (
-          <article key={t.title} className="surface flex h-full flex-col gap-2 rounded-lg px-5 py-4">
-            <h3 className="font-medium">{t.title}</h3>
+          <article key={t.title} className="surface flex h-full flex-col gap-2 px-5 py-4">
+            <h3 className="font-bold text-price">{t.title}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">{t.body}</p>
           </article>
         ))}

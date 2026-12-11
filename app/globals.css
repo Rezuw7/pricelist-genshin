@@ -28,6 +28,7 @@
   --color-foreground: var(--foreground);
   --color-background: var(--background);
   --color-gold: var(--gold);
+  --color-price: var(--price);
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
@@ -35,28 +36,29 @@
 }
 
 :root {
-  color-scheme: dark;
-  --background: #0c1322;
-  --hero: #0b1120;
-  --foreground: #e4eaf3;
-  --card: #131c31;
-  --card-foreground: #e4eaf3;
-  --popover: #131c31;
-  --popover-foreground: #e4eaf3;
-  --primary: #a8d4f0;
-  --primary-foreground: #0c1322;
-  --secondary: #182238;
-  --secondary-foreground: #e4eaf3;
-  --muted: #182238;
-  --muted-foreground: #8a97ad;
-  --accent: #182238;
-  --accent-foreground: #e4eaf3;
-  --gold: #d6b46a;
-  --destructive: #f87171;
-  --border: #1e293b;
-  --input: #1e293b;
-  --ring: #a8d4f0;
-  --radius: 0.5rem;
+  color-scheme: light;
+  --background: #dbeafe;
+  --hero: #dbeafe;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #eff6ff;
+  --secondary-foreground: #1e293b;
+  --muted: #eff6ff;
+  --muted-foreground: #475569;
+  --accent: #eff6ff;
+  --accent-foreground: #1e293b;
+  --gold: #b45309;
+  --price: #1d4ed8;
+  --destructive: #dc2626;
+  --border: #dbe6f4;
+  --input: #dbe6f4;
+  --ring: #2563eb;
+  --radius: 1rem;
 }
 
 @layer base {
@@ -69,15 +71,13 @@
 }
 
 @layer components {
-  /* Subtle paper-like grain so cards read as a solid surface rather than flat fill. */
+  /* Frosted white card sitting over the fullscreen winter background. */
   .surface {
-    background-color: var(--card);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    border: 1px solid var(--border);
+    @apply rounded-2xl border border-white/70 bg-white/95 shadow-md shadow-sky-900/10 backdrop-blur-sm;
   }
 
   .dotted-leader {
-    background-image: radial-gradient(circle, var(--border) 1px, transparent 1.2px);
+    background-image: radial-gradient(circle, #b8c8de 1px, transparent 1.2px);
     background-size: 6px 6px;
     background-position: 0 70%;
     background-repeat: repeat-x;

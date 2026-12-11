@@ -1,12 +1,12 @@
+// GANTI GAMBAR CHIBI PER KATEGORI DI SINI — taruh file di /public/images, contoh: { endgame: '/images/chibi-abyss.png' }
+const CATEGORY_CHIBI_URLS: Partial<Record<CategoryId, string>> = {}
+// Chibi default untuk kategori yang tidak diisi di atas. Kosong = slot.
+const DEFAULT_CATEGORY_CHIBI_URL = ''
+
 import { CATEGORIES, SERVICES, type CategoryId, type Service } from '@/lib/services'
 import { MityaFrame } from './mitya-frame'
 import { ServiceGroup } from './service-group'
 import { Terms } from './terms'
-
-// GANTI IKON KATEGORI DI SINI — gambar kecil per kategori, contoh: { endgame: '/images/icon-abyss.png' }
-const CATEGORY_ICON_URLS: Partial<Record<CategoryId, string>> = {}
-// Ikon default untuk kategori yang tidak diisi di atas. Kosong = bingkai placeholder.
-const DEFAULT_CATEGORY_ICON_URL = ''
 
 function groupServices(services: Service[]) {
   const byCategory = new Map<CategoryId, Map<string, Service[]>>()
@@ -25,23 +25,23 @@ const SECTIONS = groupServices(SERVICES)
 
 export function Catalog() {
   return (
-    <section aria-label="Pricelist layanan" className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-16 pt-8 md:px-6">
-      <div className="flex flex-col gap-14">
+    <section aria-label="Pricelist layanan" className="mx-auto flex max-w-6xl flex-col gap-12 px-4 pb-12 pt-6 md:px-6">
+      <div className="flex flex-col gap-12">
         {SECTIONS.map(({ category, groups }) => (
-          <div key={category.id} id={category.id} className="flex scroll-mt-6 flex-col gap-5">
-            <div className="flex items-end gap-4 border-b border-border pb-4">
+          <div key={category.id} id={category.id} className="flex scroll-mt-6 flex-col gap-4">
+            <div className="surface flex items-center gap-4 px-4 py-3 md:px-5">
               <MityaFrame
-                src={CATEGORY_ICON_URLS[category.id] || DEFAULT_CATEGORY_ICON_URL || undefined}
-                placeholderLabel="ICON"
-                alt={`Ikon kategori ${category.label}`}
+                src={CATEGORY_CHIBI_URLS[category.id] || DEFAULT_CATEGORY_CHIBI_URL || undefined}
+                placeholderLabel="SLOT CHIBI"
+                alt={`Chibi kategori ${category.label}`}
                 sizes="64px"
                 className="aspect-square w-14 shrink-0 md:w-16"
               />
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <h2 className="font-serif text-2xl font-semibold tracking-wide text-balance">{category.label}</h2>
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <h2 className="font-serif text-2xl font-bold text-balance">{category.label}</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">{category.description}</p>
               </div>
-              <span className="hidden shrink-0 font-mono text-xs text-muted-foreground sm:block">
+              <span className="hidden shrink-0 rounded-full bg-secondary px-3 py-1 font-mono text-xs text-price sm:block">
                 {groups.reduce((n, [, list]) => n + list.length, 0)} layanan
               </span>
             </div>
@@ -54,9 +54,7 @@ export function Catalog() {
         ))}
       </div>
 
-      <div className="border-t border-border pt-12">
-        <Terms />
-      </div>
+      <Terms />
     </section>
   )
 }

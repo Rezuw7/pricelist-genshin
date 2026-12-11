@@ -26,7 +26,7 @@ export function Snowfall() {
       vy: 8 + Math.random() * 18,
       drift: 6 + Math.random() * 10,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.15 + Math.random() * 0.35,
+      alpha: 0.45 + Math.random() * 0.45,
     })
 
     const resize = () => {
@@ -51,7 +51,7 @@ export function Snowfall() {
         if (f.y - f.r > height) Object.assign(f, spawn(-4))
         ctx.beginPath()
         ctx.arc(x, f.y, f.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(220, 235, 250, ${f.alpha})`
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`
         ctx.fill()
       }
       frame = requestAnimationFrame(tick)

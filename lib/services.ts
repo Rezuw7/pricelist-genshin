@@ -302,17 +302,24 @@ export const SERVICES: Service[] = [
     ['An Ancient Song of Flowing Crystal and Stone Chests', 35000],
   ]),
 
-  ...group('wq-sub', 'Dragonspine', [
+  ...group('wq-sub', { name: 'Dragonspine', image: '/images/dragonspine.png' }, [
+    ['In the Mountains', 20000],
     ['A Land Entombed', 20000],
     ['Ah, Fresh Meat!', 15000],
-    ['In the Mountains', 20000],
     ['Lost in the Snow', 15000],
     ['Low-Temperature Warning', 5000],
     ['The Festering Fang', 20000],
     ['The Great Mountain Survey I & II', 10000, each('quest', 2)],
     ['When the Trail Goes Cold', 5000],
   ]),
-  ...group('wq-sub', 'The Chasm', [
+  ...group('wq-sub', { name: 'Enkanomiya', image: '/images/enkanomiya.png' }, [
+    ['From Dusk to Dawn in Byakuyakoku', 25000],
+    ['Collection of Dragons and Snakes', 35000],
+    ["Hyperion's Dirge", 25000],
+    ["The Phaethons' Syrtos", 10000],
+    ['Lotus Eater', 10000],
+  ]),
+  ...group('wq-sub', { name: 'The Chasm', image: '/images/the-chasm.png' }, [
     ['The Chasm Delvers', 45000],
     ['A Company Vanishing Into the Deep', 10000],
     ["The Chasm's Bounty", 10000],
@@ -322,14 +329,7 @@ export const SERVICES: Service[] = [
     ['Investigation Series (Satuan)', 5000, each('quest', 3)],
     ['The Missing Miner', 5000],
   ]),
-  ...group('wq-sub', 'Enkanomiya', [
-    ['From Dusk to Dawn in Byakuyakoku', 25000],
-    ['Collection of Dragons and Snakes', 35000],
-    ["Hyperion's Dirge", 25000],
-    ["The Phaethons' Syrtos", 10000],
-    ['Lotus Eater', 10000],
-  ]),
-  ...group('wq-sub', 'Chenyu Vale', [
+  ...group('wq-sub', { name: 'Chenyu Vale', image: '/images/chenyu-vale.png' }, [
     ["Chenyu's Blessings of Sunken Jade", 50000],
     ['A Wangshan Walk to Remember', 25000],
     ['Threefold Expectations', 10000],
@@ -341,26 +341,26 @@ export const SERVICES: Service[] = [
     ['Qiaoying, the Village of Many Tales', 5000],
     ['Temporary Acclimatization', 5000],
   ]),
-  ...group('wq-sub', 'Sea of Bygone Eras', [
+  ...group('wq-sub', { name: 'Sea of Bygone Eras', image: '/images/sea-of-bygone-eras.png' }, [
     ['Canticles of Harmony', 50000],
     ['Golden Aqueduct Reconstruction Part I & II', 15000],
     ['Latecoming Homecoming', 10000],
     ['For Yesterday and Tomorrow', 5000],
     ['Where His Life Lies', 5000],
   ]),
-  ...group('wq-sub', 'Ancient Sacred Mountain', [
+  ...group('wq-sub', { name: 'Ancient Sacred Mountain', image: '/images/ancient-sacred-mountain.png' }, [
     ['Path to the Flaming Peaks', 15000],
     ['Chronicler of the Crumbling City', 90000],
   ]),
-  ...group('wq-sub', 'Temple of Space', [
-    ['A Long Day in the Mountains All Clear', 120000],
-    ['Submerged Dragon, Soaring Phoenix', 15000],
-  ]),
-  ...group('wq-sub', { name: 'Frost Moon', image: '' }, [
+  ...group('wq-sub', { name: 'Frost Moon', image: '/images/frost-moon.png' }, [
     ['Moon Gazing All Clear (Act I–III: Pioneers, Visitors From the Stars, Project Moongazer)', 140000],
     ['Origin of the Sequence', 10000],
     ['Beneath the Lunar Sea', 10000],
     ['Paket Side Quest Frost Moon (Origin of the Sequence + Beneath the Lunar Sea)', 15000],
+  ]),
+  ...group('wq-sub', { name: 'Temple of Space', image: '/images/temple-of-space.png' }, [
+    ['A Long Day in the Mountains All Clear', 120000],
+    ['Submerged Dragon, Soaring Phoenix', 15000],
   ]),
 ]
 

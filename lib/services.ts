@@ -19,6 +19,8 @@ export type Service = {
   unit?: string
   max?: number
   note?: string
+  /** Banner image for the card this service belongs to, e.g. '/images/aq-mondstadt.png'. */
+  image?: string
 }
 
 export const CATEGORIES: { id: CategoryId; label: string; description: string }[] = [
@@ -45,13 +47,17 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '')
 
-function group(category: CategoryId, groupName: string, entries: Entry[]): Service[] {
+type GroupInfo = string | { name: string; image?: string }
+
+function group(category: CategoryId, info: GroupInfo, entries: Entry[]): Service[] {
+  const { name: groupName, image } = typeof info === 'string' ? { name: info, image: undefined } : info
   return entries.map(([name, price, opts]) => ({
     id: `${category}-${slug(groupName)}-${slug(name)}`,
     name,
     price,
     category,
     group: groupName,
+    ...(image ? { image } : {}),
     ...opts,
   }))
 }
@@ -115,13 +121,13 @@ export const SERVICES: Service[] = [
     ['Memory Core (Temple of Space)', 8000, each('level')],
   ]),
 
-  ...group('archon', 'Mondstadt', [
+  ...group('archon', { name: 'Mondstadt', image: '/images/aq-mondstadt.png' }, [
     ['Mondstadt All Clear (Act I–III)', 40000],
     ['Mondstadt Act I', 15000],
     ['Mondstadt Act II', 15000],
     ['Mondstadt Act III', 15000],
   ]),
-  ...group('archon', 'Liyue', [
+  ...group('archon', { name: 'Liyue', image: '/images/aq-liyue.png' }, [
     ['Liyue All Clear (Act I–III)', 45000],
     ['Liyue Act I', 15000],
     ['Liyue Act II', 15000],
@@ -130,7 +136,7 @@ export const SERVICES: Service[] = [
     ['We Will Be Reunited', 20000],
     ['Interlude: Shenhe', 25000],
   ]),
-  ...group('archon', 'Inazuma', [
+  ...group('archon', { name: 'Inazuma', image: '/images/aq-inazuma.png' }, [
     ['Inazuma All Clear (Prelude–Act III)', 80000],
     ['Inazuma Prelude', 15000],
     ['Inazuma Act I', 20000],
@@ -139,7 +145,7 @@ export const SERVICES: Service[] = [
     ['Requiem of the Echoing Depths', 20000],
     ['Interlude: Perilous Trail', 25000],
   ]),
-  ...group('archon', 'Sumeru', [
+  ...group('archon', { name: 'Sumeru', image: '/images/aq-sumeru.png' }, [
     ['Sumeru All Clear (Act I–V)', 140000],
     ['Sumeru Act I', 25000],
     ['Sumeru Act II', 25000],
@@ -149,7 +155,7 @@ export const SERVICES: Service[] = [
     ['Caribert', 25000],
     ['Interlude: Wanderer', 35000],
   ]),
-  ...group('archon', 'Fontaine', [
+  ...group('archon', { name: 'Fontaine', image: '/images/aq-fontaine.png' }, [
     ['Fontaine All Clear (Act I–V)', 150000],
     ['Fontaine Act I', 30000],
     ['Fontaine Act II', 30000],
@@ -158,7 +164,7 @@ export const SERVICES: Service[] = [
     ['Fontaine Act V', 30000],
     ['Bedtime Story', 25000],
   ]),
-  ...group('archon', 'Natlan', [
+  ...group('archon', { name: 'Natlan', image: '/images/aq-natlan.png' }, [
     ['Natlan All Clear (Act I–V + Interlude)', 195000],
     ['Natlan Act I', 30000],
     ['Natlan Act II', 35000],
@@ -169,7 +175,7 @@ export const SERVICES: Service[] = [
     ['Paralogism', 25000],
     ['A Space and Time for You', 25000],
   ]),
-  ...group('archon', 'Nod-Krai', [
+  ...group('archon', { name: 'Nod-Krai', image: '/images/aq-nodkrai.png' }, [
     ['Nod-Krai All Clear (Prelude–Act X)', 360000],
     ['Nod-Krai Prelude', 25000],
     ['Nod-Krai Act I', 40000],
@@ -183,7 +189,7 @@ export const SERVICES: Service[] = [
     ['Nod-Krai Act IX', 40000],
     ['Nod-Krai Act X', 50000],
   ]),
-  ...group('archon', 'Snezhnaya', [
+  ...group('archon', { name: 'Snezhnaya', image: '/images/aq-snezhnaya.png' }, [
     ['Snezhnaya All Clear (Act I–VI)', 240000],
     ['Snezhnaya Act I', 40000],
     ['Snezhnaya Act II', 45000],
@@ -219,7 +225,7 @@ export const SERVICES: Service[] = [
     ['Duelist / Local Legend — Full 3 Tier', 23000, each('legend')],
   ]),
 
-  ...group('wq-main', 'Mondstadt', [
+  ...group('wq-main', { name: 'Mondstadt', image: '/images/wq-mondstadt.png' }, [
     ['A Fine Opportunity?', 10000],
     ['Time and Wind', 20000],
     ['Battlefield of Dice, Cats, and Cards', 10000],
@@ -227,7 +233,7 @@ export const SERVICES: Service[] = [
     ['Equivalent Exchange', 10000],
     ['Every Day a New Adventure', 10000],
   ]),
-  ...group('wq-main', 'Liyue', [
+  ...group('wq-main', { name: 'Liyue', image: '/images/wq-liyue.png' }, [
     ['The Chi of Yore', 25000],
     ['Nine Pillars of Peace', 25000],
     ['Treasure Lost, Treasure Found', 20000],
@@ -238,7 +244,7 @@ export const SERVICES: Service[] = [
     ['Hereafter Full Series', 15000],
     ['A Lone Ship in Guyun', 10000],
   ]),
-  ...group('wq-main', 'Inazuma', [
+  ...group('wq-main', { name: 'Inazuma', image: '/images/wq-inazuma.png' }, [
     ['Sacred Sakura Cleansing Ritual', 30000],
     ['Tatara Tales', 30000],
     ["Orobashi's Legacy", 20000],
@@ -249,7 +255,7 @@ export const SERVICES: Service[] = [
     ['Neko Is a Cat', 20000],
     ["Boatman's Task", 35000],
   ]),
-  ...group('wq-main', 'Sumeru', [
+  ...group('wq-main', { name: 'Sumeru', image: '/images/wq-sumeru.png' }, [
     ['Aranyaka Part I–IV', 200000],
     ['Aranyaka Full With All Sequels', 250000],
     ['Golden Slumber', 80000],
@@ -259,7 +265,7 @@ export const SERVICES: Service[] = [
     ['Her Foes Rage Like Great Waters...', 15000],
     ['Khvarena of Good and Evil', 90000],
   ]),
-  ...group('wq-main', 'Fontaine', [
+  ...group('wq-main', { name: 'Fontaine', image: '/images/wq-fontaine.png' }, [
     ['Ancient Colors', 50000],
     ['Ann of the Narzissenkreuz', 50000],
     ['Good Stuff, but Terrible Taste', 30000],
@@ -269,14 +275,14 @@ export const SERVICES: Service[] = [
     ['Questioning Melusine and Answering Machine', 40000],
     ['Fontaine Research Institute Chronicles', 45000],
   ]),
-  ...group('wq-main', 'Natlan', [
+  ...group('wq-main', { name: 'Natlan', image: '/images/wq-natlan.png' }, [
     ['Shadows of the Mountains', 35000],
     ['Between Pledge and Forgettance', 30000],
     ['In the Footsteps of the Chosen of Dragons', 45000],
     ['Tale of Dreams Plucked From Fire', 25000],
     ['Lost Traveler in the Ashen Realm', 40000],
   ]),
-  ...group('wq-main', 'Nod-Krai', [
+  ...group('wq-main', { name: 'Nod-Krai', image: '/images/wq-nodkrai.png' }, [
     ["Polkka Beneath the Moon's Oracle", 45000],
     ['East of the Moon, West of the Sun', 40000],
     ['Colors of Emptiness', 30000],
@@ -285,7 +291,7 @@ export const SERVICES: Service[] = [
     ["Nightingale's Song", 75000],
     ['Moon Gazing All Clear', 140000],
   ]),
-  ...group('wq-main', 'Snezhnaya', [
+  ...group('wq-main', { name: 'Snezhnaya', image: '/images/wq-snezhnaya.png' }, [
     ['In the Dwelling of Life', 50000],
     ['Hesperides of Love and Hate', 45000],
     ['On One Side a Palace, On the Other a Tomb', 45000],
@@ -349,6 +355,12 @@ export const SERVICES: Service[] = [
   ...group('wq-sub', 'Temple of Space', [
     ['A Long Day in the Mountains All Clear', 120000],
     ['Submerged Dragon, Soaring Phoenix', 15000],
+  ]),
+  ...group('wq-sub', { name: 'Frost Moon', image: '' }, [
+    ['Moon Gazing All Clear (Act I–III: Pioneers, Visitors From the Stars, Project Moongazer)', 140000],
+    ['Origin of the Sequence', 10000],
+    ['Beneath the Lunar Sea', 10000],
+    ['Paket Side Quest Frost Moon (Origin of the Sequence + Beneath the Lunar Sea)', 15000],
   ]),
 ]
 

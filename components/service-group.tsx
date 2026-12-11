@@ -1,7 +1,12 @@
-import { formatIDR, isDiscountEligible, type Service } from '@/lib/services'
+import Image from 'next/image'
+import { formatIDR, isDiscountEligible, type CategoryId, type Service } from '@/lib/services'
+
+const BANNER_CATEGORIES: CategoryId[] = ['archon', 'wq-main', 'wq-sub']
 
 export function ServiceGroup({ title, services, index = 0 }: { title: string; services: Service[]; index?: number }) {
   const noDiscount = services.every((s) => !isDiscountEligible(s))
+  const image = services.find((s) => s.image)?.image
+  const showBanner = Boolean(image) || BANNER_CATEGORIES.includes(services[0]?.category)
 
   return (
     <article
@@ -16,6 +21,25 @@ export function ServiceGroup({ title, services, index = 0 }: { title: string; se
           </span>
         )}
       </header>
+      {showBanner && (
+        <div className="px-4 pt-4">
+          {image ? (
+            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-secondary">
+              <Image
+                src={image}
+                alt={`Banner ${title}`}
+                fill
+                sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            <div className="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed border-primary/30 bg-secondary/40">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-price/70">Slot gambar</span>
+            </div>
+          )}
+        </div>
+      )}
       <ul className="flex flex-col px-5 py-2">
         {services.map((s) => (
           <li key={s.id} className="flex flex-col gap-0.5 border-b border-border py-2.5 last:border-b-0">

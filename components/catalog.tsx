@@ -7,6 +7,8 @@ import { CATEGORIES, SERVICES, type CategoryId, type Service } from '@/lib/servi
 import { MityaFrame } from './mitya-frame'
 import { ServiceGroup } from './service-group'
 import { Terms } from './terms'
+import { WorldQuestInfo } from './world-quest-info'
+import { Fragment } from 'react'
 
 function groupServices(services: Service[]) {
   const byCategory = new Map<CategoryId, Map<string, Service[]>>()
@@ -28,7 +30,9 @@ export function Catalog() {
     <section aria-label="Pricelist layanan" className="mx-auto flex max-w-6xl flex-col gap-12 px-4 pb-12 pt-6 md:px-6">
       <div className="flex flex-col gap-12">
         {SECTIONS.map(({ category, groups }) => (
-          <div key={category.id} id={category.id} className="flex scroll-mt-6 flex-col gap-4">
+          <Fragment key={category.id}>
+          {category.id === 'wq-main' && <WorldQuestInfo />}
+          <div id={category.id} className="flex scroll-mt-6 flex-col gap-4">
             <div className="surface flex items-center gap-4 px-4 py-3 md:px-5">
               <MityaFrame
                 src={CATEGORY_CHIBI_URLS[category.id] || DEFAULT_CATEGORY_CHIBI_URL || undefined}
@@ -51,6 +55,7 @@ export function Catalog() {
               ))}
             </div>
           </div>
+          </Fragment>
         ))}
       </div>
 
